@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidSurvey(data) {
+      return data.keys().hasAll(['usesCard', 'agreeOnMinimumWage', 'services', 'timestamp']) &&
+             data.usesCard is bool &&
+             data.agreeOnMinimumWage in ['De acuerdo', 'Desacuerdo'] &&
+             data.services is list &&
+             data.timestamp is timestamp;
+    }
+
+    match /surveys/{surveyId} {
+      allow read: if true; // Publicly readable for the dashboard demo
+      allow create: if isValidSurvey(request.resource.data);
+      allow update, delete: if false; // No updates or deletes for this demo
+    }
+  }
+}

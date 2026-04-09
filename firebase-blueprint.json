@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "SurveyResponse": {
+      "title": "SurveyResponse",
+      "description": "A response to the Tarjeta Supérate census survey.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "usesCard": { "type": "boolean", "description": "Whether the person uses the Tarjeta Supérate." },
+        "agreeOnMinimumWage": { "type": "string", "enum": ["De acuerdo", "Desacuerdo"], "description": "Opinion on whether to discontinue the card if the person has a minimum wage job." },
+        "services": { "type": "array", "items": { "type": "string", "enum": ["Gas", "Comida", "Luz", "Estudiantil"] }, "description": "Services currently received." },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userName": { "type": "string" }
+      },
+      "required": ["usesCard", "agreeOnMinimumWage", "services", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/surveys": {
+      "schema": "SurveyResponse",
+      "description": "Collection of census survey responses."
+    }
+  }
+}
